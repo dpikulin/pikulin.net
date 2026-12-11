@@ -135,6 +135,19 @@ const DOODLES = [
   { src: 'doodles/evolution-is-cruel.jpeg', alt: 'Evolution is cruel. Love Dad xoxo.' },
 ];
 
+// Christmas cards retain their original handwritten dates and countdowns.
+const CHRISTMAS_DOODLES = [
+  { src: 'doodles/christmas-penguin.png', alt: 'Happy Friday! Penguin in a Santa hat. Love Dad xoxo.' },
+  { src: 'doodles/christmas-cow.png', alt: 'Moo-ry Christmas! Cow in a Santa hat. Love Dad xoxo.' },
+];
+
+function christmasDoodleForDay(dayKey) {
+  const [, month, day] = dayKey.split('-').map(Number);
+  // One seasonal card every fourth day in December up to Christmas.
+  if (month !== 12 || day > 25 || day < 3 || (day - 3) % 4 !== 0) return null;
+  return CHRISTMAS_DOODLES[((day - 3) / 4) % CHRISTMAS_DOODLES.length];
+}
+
 let activeDoodleKey = null;
 
 function easternDoodleDayKey(date = new Date()) {
@@ -201,7 +214,7 @@ function loadDailyDoodle() {
   if (dayKey === activeDoodleKey) return;
   activeDoodleKey = dayKey;
 
-  const doodle = DOODLES[doodleIndexForDay(dayKey)];
+  const doodle = christmasDoodleForDay(dayKey) || DOODLES[doodleIndexForDay(dayKey)];
   image.classList.remove('hidden');
   $('drawingFallback')?.classList.add('hidden');
   image.src = `${doodle.src}?day=${dayKey}`;
